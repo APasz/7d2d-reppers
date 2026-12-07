@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+  <Name value="Reppers" />
+  <DisplayName value="Reppers - Hold to Upgrade" />
+  <Description value="Repair blocks normally; hold a configurable modifier to permit upgrades. Supports vanilla and Undead Legacy repair actions." />
+  <Author value="Reppers" />
+  <Version value="@VERSION@" />
+  <SkipWithAntiCheat value="true" />
+</xml>

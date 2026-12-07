@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hold upgradeModifier during the normal repair action to allow block upgrades.
+  Change the value below and restart the game.
+
+  Either-side modifiers: Shift (default), Control or Ctrl, Alt.
+  Specific keys: LeftShift, RightControl, F, F1, Space, Alpha1, Keypad1.
+  Mouse buttons: Mouse0 (left), Mouse1 (right), Mouse2 (middle), Mouse3 to Mouse6.
+
+  Unity KeyCode names: https://docs.unity3d.com/ScriptReference/KeyCode.html
+  Names are case-insensitive. None and all Joystick* entries are unsupported.
+  Use one button or either-side modifier; combinations and toggles are unsupported.
+  The chosen button retains its normal game action.
+-->
+<Reppers upgradeModifier="Shift" />

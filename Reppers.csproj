@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Reppers</AssemblyName>
+    <RootNamespace>Reppers</RootNamespace>
+    <Version>0.3.0</Version>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+    <EmbeddedResource Include="mod/Settings.xml" LogicalName="Reppers.Settings.xml" />
+    <Reference Include="Assembly-CSharp" HintPath="$(GameManagedDir)/Assembly-CSharp.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameManagedDir)/UnityEngine.CoreModule.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(GameManagedDir)/UnityEngine.InputLegacyModule.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="LogLibrary" HintPath="$(GameManagedDir)/LogLibrary.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="0Harmony" HintPath="$(HarmonyDir)/0Harmony.dll" Private="false" ExternallyResolved="true" />
+  </ItemGroup>
+
+  <Target Name="PackageModlet" DependsOnTargets="Build">
+    <PropertyGroup>
+      <PackageRoot>$(MSBuildProjectDirectory)/artifacts/package</PackageRoot>
+      <ModletDir>$(PackageRoot)/$(AssemblyName)</ModletDir>
+      <PackagePath>$(MSBuildProjectDirectory)/dist/$(AssemblyName)-$(Version).zip</PackagePath>
+    </PropertyGroup>
+    <RemoveDir Directories="$(PackageRoot)" />
+    <MakeDir Directories="$(ModletDir);$(MSBuildProjectDirectory)/dist" />
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)/mod/ModInfo.xml;$(MSBuildProjectDirectory)/mod/Settings.xml"
+          DestinationFolder="$(ModletDir)" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/README_PLAYER.md"
+          DestinationFiles="$(ModletDir)/README.md" />
+    <XmlPoke XmlInputPath="$(ModletDir)/ModInfo.xml" Query="/xml/Version/@value" Value="$(Version)" />
+    <ZipDirectory SourceDirectory="$(PackageRoot)" DestinationFile="$(PackagePath)" Overwrite="true" />
+    <Message Importance="high" Text="Modlet packaged at $(PackagePath). Nothing was installed." />
+  </Target>
+</Project>
