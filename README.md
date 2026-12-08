@@ -44,6 +44,41 @@ The harness checks settings, ownership, emitted gates and prefixes, installed me
 
 Packaging stages four files under `artifacts/package/Reppers/`: `Reppers.dll`, `ModInfo.xml`, `Settings.xml` and `README_PLAYER.md` renamed to `README.md`. It writes `dist/Reppers-<version>.zip`, using the version in `Reppers.csproj`. Game and Harmony assemblies are excluded. Builds and tests never install the mod.
 
+### GitHub releases
+
+`Reppers.csproj` is the only version source. Change its `Version` for each release; the assembly, packaged metadata, archive name and `v<version>` Git tag use that version.
+
+The local release command requires Python 3.10+, the build prerequisites above, Git and the [GitHub CLI](https://cli.github.com/). Authenticate once with `gh auth login`. Copy `scripts/release.example.json` to `scripts/release.json` and set your game directories:
+
+```json
+{
+    "games": [
+        "/path/to/vanilla-1.4",
+        "/path/to/vanilla-2.6",
+        "/path/to/undead-legacy",
+        "/path/to/vanilla-3.5"
+    ]
+}
+```
+
+`release.json` is ignored by Git. Paths may be absolute, start with `~`, or be relative to the config file. At least one installation is required. The first supplies production build references; the script rebuilds only the test harness for each installation and checks the same production DLL. Harmony and Cecil paths follow `Directory.Build.props`; installed Undead Legacy assemblies are checked automatically. Reppers does not require API labels in this config.
+
+Commit the release changes, then run:
+
+```sh
+python3 scripts/release.py
+```
+
+This builds production, runs all configured managed checks, packages and verifies the ZIP, creates an annotated `v<version>` tag on the current commit, pushes that tag to `origin`, and publishes a GitHub release with the ZIP and generated notes. Publishing requires a clean working tree, including untracked files. Existing tags must point to the current commit; existing releases are not overwritten. A tag left behind by a failed upload can be reused by rerunning on the same commit.
+
+Use `--config /path/to/release.json` to select another config, or repeat `--game DIRECTORY` to replace the game list for one run. These options are mutually exclusive. Add `--prepare-only` to build, check and package uncommitted work without GitHub access or tag changes:
+
+```sh
+python3 scripts/release.py --prepare-only
+```
+
+Release command tests run with `python3 -m unittest discover -s tests -p 'test_*.py'`. Managed checks do not replace the in-game validation below.
+
 ## Manual validation
 
 Look for `[Reppers] Enabled` in the game log, naming the binding and repair targets. In a disposable world:

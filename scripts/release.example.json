@@ -1,0 +1,8 @@
+{
+    "games": [
+        "/path/to/vanilla-1.4",
+        "/path/to/vanilla-2.6",
+        "/path/to/undead-legacy",
+        "/path/to/vanilla-3.5"
+    ]
+}

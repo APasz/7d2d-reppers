@@ -2,6 +2,8 @@
 **/obj/
 artifacts/
 dist/
+__pycache__/
+/scripts/release.json
 
 .vs/
 .idea/
