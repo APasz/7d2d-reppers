@@ -6,6 +6,8 @@ See the [player guide](README_PLAYER.md) for controls, installation and settings
 
 ## Compatibility
 
+Supports v1.4+ (prior versions may work but are untested), and Undead Legacy.
+
 Compatibility has been checked against these runtimes:
 
 | Game | Runtime Harmony | Evidence |
@@ -42,13 +44,13 @@ Builds prefer `BepInEx/core/0Harmony.dll` when present, otherwise `Mods/0_TFP_Ha
 
 The harness checks settings, ownership, emitted gates and prefixes, installed method shapes, binary API compatibility, startup bindings, rollback and per-call allocations. It runs without Unity or native Harmony detours. For cross-version checks, invoke the compiled test DLL directly with paths to `Assembly-CSharp.dll`, runtime `0Harmony.dll`, the **same** production `Reppers.dll`, and optional `UndeadLegacy.dll`; `dotnet run` rebuilds production for the selected game.
 
-Packaging stages four files under `artifacts/package/Reppers/`: `Reppers.dll`, `ModInfo.xml`, `Settings.xml` and `README_PLAYER.md` renamed to `README.md`. It writes `dist/Reppers-<version>.zip`, using the version in `Reppers.csproj`. Game and Harmony assemblies are excluded. Builds and tests never install the mod.
+Packaging stages five files under `artifacts/package/Reppers/`: `Reppers.dll`, `ModInfo.xml`, `Settings.xml`, `LICENSE` and `README_PLAYER.md` renamed to `README.md`. It writes `dist/Reppers-<version>.zip`, using the version in `Reppers.csproj`. Game and Harmony assemblies are excluded. Builds and tests never install the mod.
 
 ### GitHub releases
 
 `Reppers.csproj` is the only version source. Change its `Version` for each release; the assembly, packaged metadata, archive name and `v<version>` Git tag use that version.
 
-The local release command requires Python 3.10+, the build prerequisites above, Git and the [GitHub CLI](https://cli.github.com/). Authenticate once with `gh auth login`. Copy `scripts/release.example.json` to `scripts/release.json` and set your game directories:
+The local release command requires Python 3.10+, [Pandoc 3.8.3+](https://pandoc.org/installing.html), the build prerequisites above, Git and the [GitHub CLI](https://cli.github.com/). Authenticate once with `gh auth login`. Copy `scripts/release.example.json` to `scripts/release.json` and set your game directories:
 
 ```json
 {
@@ -77,6 +79,8 @@ Use `--config /path/to/release.json` to select another config, or repeat `--game
 python3 scripts/release.py --prepare-only
 ```
 
+Both release modes regenerate `desc.nexus.txt` (Nexus Mods BBCode) and `desc.7dtd.txt` (7daystodiemods.com Markdown) beside this README from `README_PLAYER.md`. Paste each file into the site's source editor. Tables become lists on Nexus; local documentation and image links point to the GitHub origin's default branch. These generated descriptions are ignored by Git and excluded from the mod ZIP. Preparation reads the local Git origin but does not contact either mod site.
+
 Release command tests run with `python3 -m unittest discover -s tests -p 'test_*.py'`. Managed checks do not replace the in-game validation below.
 
 ## Manual validation
@@ -89,3 +93,7 @@ Look for `[Reppers] Enabled` in the game log, naming the binding and repair targ
 4. Toggle the modifier while changing blocks. Check missing materials, UL research, broken tools, protected blocks and tool restrictions.
 5. Configure `Control` or `Mouse3`, restart and confirm Shift alone no longer permits upgrades.
 6. Check a listen-server host, modded and unmodded clients, reconnects and a dedicated server. One player's binding must not affect another player's upgrades or costs.
+
+## License
+
+Licensed under [GNU GPL v3.0 only](LICENSE) (`GPL-3.0-only`). Game and third-party assemblies/assets are not bundled.

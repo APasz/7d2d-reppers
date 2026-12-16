@@ -113,6 +113,15 @@ class PackageTests(unittest.TestCase):
 
 
 class PrepareTests(unittest.TestCase):
+    def test_description_failure_prevents_building(self) -> None:
+        with (
+            patch.object(release, "generate_descriptions", side_effect=ValueError("Invalid description")),
+            patch.object(release, "build") as build,
+            self.assertRaisesRegex(ValueError, "Invalid description"),
+        ):
+            release.prepare([Path("/game")], "0.3.0")
+        build.assert_not_called()
+
     def test_each_runtime_checks_the_same_dll_and_detects_undead_legacy(self) -> None:
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -135,12 +144,14 @@ class PrepareTests(unittest.TestCase):
                 return str(values[name])
 
             with (
+                patch.object(release, "generate_descriptions") as descriptions,
                 patch.object(release, "build") as build,
                 patch.object(release, "run") as run,
                 patch.object(release, "property_value", side_effect=property_value),
                 patch.object(release, "verify_package") as verify,
             ):
                 self.assertEqual(release.prepare(games, "0.3.0"), package)
+                descriptions.assert_called_once_with()
                 production_builds = [call.args for call in build.call_args_list if call.args[0] == release.PROJECT]
                 self.assertEqual(production_builds, [
                     (release.PROJECT, games[0]), (release.PROJECT, games[0], "-t:PackageModlet"),
@@ -160,6 +171,7 @@ class PrepareTests(unittest.TestCase):
             assembly = root / "Reppers.dll"
             assembly.write_bytes(b"production DLL")
             with (
+                patch.object(release, "generate_descriptions"),
                 patch.object(release, "build") as build,
                 patch.object(release, "property_value", return_value=str(assembly)),
                 patch.object(release, "run", side_effect=lambda *args: assembly.write_bytes(b"changed DLL")),

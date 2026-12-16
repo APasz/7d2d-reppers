@@ -2,6 +2,10 @@
 
 Separate block repairs from upgrades in **7 Days to Die**, including **Undead Legacy** repair tools.
 
+## Compatibility
+
+Supports v1.4+ (prior versions may work but are untested), and Undead Legacy.
+
 ## Controls
 
 Use your normal repair action (**right-click** by default):
@@ -30,3 +34,11 @@ Missing settings use the default; invalid settings stop initialisation.
 
 
 Each player wanting the behaviour installs the mod on their client. To uninstall, exit the game and remove `Mods/Reppers/`.
+
+## License
+
+Licensed under [GNU GPL v3.0 only](LICENSE) (`GPL-3.0-only`). Game and third-party assemblies/assets are not bundled.
+
+## Support
+
+Support development on [Ko-fi](https://ko-fi.com/apasz).

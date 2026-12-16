@@ -4,6 +4,7 @@
     <AssemblyName>Reppers</AssemblyName>
     <RootNamespace>Reppers</RootNamespace>
     <Version>1.0.0</Version>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <PackageRoot>$(MSBuildProjectDirectory)/artifacts/package</PackageRoot>
     <ModletDir>$(PackageRoot)/$(AssemblyName)</ModletDir>
@@ -23,7 +24,7 @@
   <Target Name="PackageModlet" DependsOnTargets="Build">
     <RemoveDir Directories="$(PackageRoot)" />
     <MakeDir Directories="$(ModletDir);$(MSBuildProjectDirectory)/dist" />
-    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)/mod/ModInfo.xml;$(MSBuildProjectDirectory)/mod/Settings.xml"
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)/mod/ModInfo.xml;$(MSBuildProjectDirectory)/mod/Settings.xml;$(MSBuildProjectDirectory)/LICENSE"
           DestinationFolder="$(ModletDir)" />
     <Copy SourceFiles="$(MSBuildProjectDirectory)/README_PLAYER.md"
           DestinationFiles="$(ModletDir)/README.md" />
