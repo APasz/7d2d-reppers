@@ -4,6 +4,8 @@ Repair blocks without accidentally upgrading them. Hold a configurable modifier 
 
 See the [player guide](README_PLAYER.md) for controls, installation and settings.
 
+Downloads: [Nexus Mods](https://www.nexusmods.com/7daystodie/mods/14546) · [7daystodiemods.com](https://7daystodiemods.com/mods/reppers) | Source: [GitHub](https://github.com/APasz/7d2d-reppers)
+
 ## Compatibility
 
 Supports v1.4+ (prior versions may work but are untested), and Undead Legacy.
